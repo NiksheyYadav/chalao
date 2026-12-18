@@ -1,7 +1,7 @@
 # PM decision: chalao pc-mvp
 Source: Nikshey's brief (treated as the answered PM checklist; no separate interview).
 
-**Problem:** Voice control of a PC (Skydive/Glide/Opensky class) exists on Mac; on Windows only Opensky (Electron, ~275 MB), and nothing treats Hinglish, low resource use and a phone link as first-class.
+**Problem:** Voice control of a PC (Skydive/Glide/Opensky class) exists on Mac; on Windows Opensky exists (two MIT projects of that name; one ships a ~275 MB Windows installer), and nothing treats Hinglish, low resource use and a phone link as first-class.
 **Target user (assumption, unvalidated):** Indian Windows laptop users (students, freelancers, small-business owners) who mix Hindi/English, own mid-range laptops, are price sensitive, and may be wary of cloud-only AI.
 **Edge:** (1) native, small, light (Rust, no Python/Electron); (2) Hinglish; (3) BYO key OR fully local (Ollama + whisper.cpp), free/offline; (4) deeper safety gate than competitors; (5) phone <-> PC (phase 2).
 

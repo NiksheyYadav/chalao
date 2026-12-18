@@ -9,7 +9,7 @@ Rust workspace; `windows` crate for Win32/UIA; blocking `ureq` HTTP on worker th
 |---|---|---|---|
 | Tauri (Rust + WebView2) | nice UI, small vs Electron | WebView2 process cost, two languages | UI is not MVP-critical; can add later as optional shell |
 | C#/.NET | best UIA ergonomics (System.Windows.Automation), fast dev | runtime ~ 30-70 MB RAM unless NativeAOT; UIA via COM anyway | considered a strong runner-up; Rust chosen for footprint + cross-compile/test from Linux |
-| Electron/Node (Opensky) | fast UI dev | ~275 MB installer, high RAM | the thing we differentiate against |
+| Electron/Node-style desktop shell | fast UI dev | large installer and RAM (runtime stack of existing competitors was not verified) | against the user's "light" requirement |
 | Python | fastest prototyping | heavy, user rejects | explicit non-goal |
 ## Consequences
 + tiny exe, low RAM, safe core. - UIA COM code in Rust is verbose; Windows behaviour cannot be exercised in this Linux dev container (needs real-PC test script).

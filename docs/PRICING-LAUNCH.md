@@ -33,7 +33,7 @@ Cost to watch: managed speech/LLM usage is the only meaningful variable cost. BY
 
 **Why Chalao**
 - **Hinglish-first.** "Notepad kholo aur meeting notes likho." Works as you speak.
-- **Light.** A few-MB app, not a 300 MB download. Built for ordinary laptops.
+- **Light.** A ~2.3 MB app (measured), built for ordinary laptops.
 - **Your choice of brain.** Use your own OpenAI, Claude or Gemini key, or run fully offline with Ollama. Free either way.
 - **You stay in charge.** A red frame shows where it acts. Risky steps wait for your Yes. Passwords and card numbers are never typed.
 - **Phone too (coming soon).** Speak into your phone, your PC does it.

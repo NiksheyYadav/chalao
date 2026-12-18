@@ -2,7 +2,7 @@
 
 Windows-first voice/text agent that controls your PC. Light (one ~2.3 MB Rust exe), Hinglish-aware, safe by default, bring-your-own-key **or** fully local. Phone companion planned (docs/PLAN.md section 6).
 
-> Status: PC MVP. Core, LLM clients and the CLI are tested on Linux (49 tests incl. end-to-end runs of the real binary). **The Windows backend compiles for Windows but has not been run on a real PC yet** - see `docs/TESTING-WINDOWS.md`.
+> Status: PC MVP. Core, LLM clients and the CLI are tested on Linux (51 tests incl. end-to-end runs of the real binary). **The Windows backend compiles for Windows but has not been run on a real PC yet** - see `docs/TESTING-WINDOWS.md`.
 
 ## What works
 - `chalao run "<task>"` / `chalao listen` (Ctrl+Alt+Space), typed or spoken tasks.
