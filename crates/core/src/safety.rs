@@ -34,7 +34,7 @@ pub struct Policy {
 impl Default for Policy {
     fn default() -> Self {
         Policy {
-            sensitive_apps: ["keepass", "1password", "bitwarden", "lastpass", "dashlane", "authenticator"]
+            sensitive_apps: ["keepass", "1password", "bitwarden", "lastpass", "dashlane", "authenticator", "chalao"]
                 .iter()
                 .map(|s| s.to_string())
                 .collect(),

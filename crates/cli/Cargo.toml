@@ -1,0 +1,19 @@
+[package]
+name = "chalao"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Chalao: a light Windows-first voice agent that controls your PC"
+
+[[bin]]
+name = "chalao"
+path = "src/main.rs"
+
+[dependencies]
+chalao-core = { path = "../core" }
+chalao-llm = { path = "../llm" }
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+chalao-win = { path = "../win" }

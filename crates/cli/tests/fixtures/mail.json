@@ -1,0 +1,6 @@
+{"app":"chrome","window":"Inbox - Mail","focused":"e2","elements":[
+ {"id":"e1","role":"button","name":"Save draft","rect":{"x":10,"y":10,"w":80,"h":30},"enabled":true,"password":false,"value":null},
+ {"id":"e2","role":"edit","name":"Notes","rect":{"x":10,"y":50,"w":300,"h":30},"enabled":true,"password":false,"value":""},
+ {"id":"e3","role":"button","name":"Send","rect":{"x":320,"y":10,"w":60,"h":30},"enabled":true,"password":false,"value":null},
+ {"id":"e4","role":"edit","name":"Password","rect":{"x":10,"y":90,"w":300,"h":30},"enabled":true,"password":true,"value":null}
+]}
