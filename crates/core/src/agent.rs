@@ -18,6 +18,9 @@ pub trait Desktop {
     fn execute(&mut self, action: &Action, snap: &Snapshot) -> Result<(), String>;
     /// Show (Some) or clear (None) the on-screen highlight of where we act.
     fn highlight(&mut self, _rect: Option<Rect>, _label: &str) {}
+    /// true while the agent is acting (real user input should then trigger the
+    /// stop flag); false while waiting for the user to answer an approval.
+    fn set_busy(&mut self, _busy: bool) {}
 }
 
 /// Decides the next actions. Untrusted.
@@ -78,6 +81,14 @@ impl<'a> Agent<'a> {
     }
 
     pub fn run(&mut self, goal: &str, origin: Origin) -> Report {
+        self.desktop.set_busy(true);
+        let rep = self.run_inner(goal, origin);
+        self.desktop.set_busy(false);
+        self.desktop.highlight(None, "");
+        rep
+    }
+
+    fn run_inner(&mut self, goal: &str, origin: Origin) -> Report {
         let mut rep = Report { outcome: Outcome::StepLimit, said: vec![], executed: 0 };
         let mut history: Vec<String> = vec![];
         let mut blocked = 0usize;
@@ -206,8 +217,10 @@ impl<'a> Agent<'a> {
             }
             Verdict::Approve { kind, reason } => {
                 self.desktop.highlight(target_rect, &format!("{label} - needs approval"));
+                self.desktop.set_busy(false); // the user must be free to click/type their answer
                 let decision = self.approver.ask(&ApprovalRequest { label: label.clone(), kind, reason: reason.clone(), origin });
                 self.desktop.highlight(None, "");
+                self.desktop.set_busy(true);
                 if self.stop.is_set() {
                     return Flow::Finish(Outcome::Stopped);
                 }
