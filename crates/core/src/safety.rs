@@ -237,6 +237,14 @@ impl Policy {
         if let Some((kind, reason)) = classify_text(&el.name) {
             return Verdict::Approve { kind, reason };
         }
+        // Generic confirm buttons ("Yes", "OK", "Next") inherit the risk of the
+        // dialog they confirm: "Delete file?" + "Yes" is a delete.
+        const CONFIRM: &[&str] = &["ok", "yes", "continue", "proceed", "next", "finish", "done", "allow", "haan", "sure", "agree"];
+        if tokens(&el.name).iter().any(|t| CONFIRM.contains(&t.as_str())) {
+            if let Some((kind, _)) = classify_text(&snap.window) {
+                return Verdict::Approve { kind, reason: format!("\"{}\" confirms a \"{}\" dialog", el.name.trim(), snap.window) };
+            }
+        }
         // Icon-only controls (e.g. a paper-plane Send icon) have no name to
         // classify. Be conservative: an unnamed clickable in a risky context
         // needs approval, and so does one next to a message-like field.
@@ -418,6 +426,20 @@ mod tests {
         // plain unnamed button in a harmless window is allowed
         let s3 = snap(vec![el("e2", "button", "")], None);
         assert_eq!(p.assess(&Action::Click { id: "e2".into() }, &s3), Verdict::Allow);
+    }
+
+    #[test]
+    fn confirm_buttons_inherit_dialog_risk() {
+        let p = Policy::default();
+        let mut s = snap(vec![el("e1", "button", "Yes")], None);
+        s.window = "Delete file?".into();
+        assert!(matches!(p.assess(&Action::Click { id: "e1".into() }, &s), Verdict::Approve { kind: RiskKind::Delete, .. }));
+        s.window = "Setup - Some App".into();
+        s.elements = vec![el("e1", "button", "Next >")];
+        assert!(matches!(p.assess(&Action::Click { id: "e1".into() }, &s), Verdict::Approve { kind: RiskKind::Install, .. }));
+        s.window = "Untitled - Notepad".into();
+        s.elements = vec![el("e1", "button", "OK")];
+        assert_eq!(p.assess(&Action::Click { id: "e1".into() }, &s), Verdict::Allow);
     }
 
     #[test]

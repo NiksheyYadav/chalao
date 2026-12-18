@@ -1,3 +1,3 @@
 # Handoff
-To: SDE. Read specs/2026-12-18-chalao-pc-mvp-design.md, adrs/001, adrs/002, decisions/product-manager/pc-mvp.md.
-Do not push; local commits only until Nikshey confirms repo visibility. Report Windows behaviour as unverified.
+Next role: QA/SDE on a real Windows PC. Run docs/TESTING-WINDOWS.md; fix UIA/overlay/hook issues first; then M2 voice, M3 tray+installer, M5 phone link (PLAN.md section 6).
+Open items for Nikshey: price points, name/domain/trademark, signing cert, STT choice, repo visibility/publishing.

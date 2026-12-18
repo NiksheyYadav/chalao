@@ -77,6 +77,13 @@ impl ProviderKind {
             return Err(format!("no API key for {}. Run: chalao key set {}", self.key_name(), self.key_name()));
         }
         let base = base.unwrap_or(self.default_base()).to_string();
+        // Never send an API key over cleartext HTTP to a non-local host.
+        if key.is_some() && base.starts_with("http://") {
+            let host = base.trim_start_matches("http://").split(['/', ':']).next().unwrap_or("");
+            if !matches!(host, "localhost" | "127.0.0.1" | "[::1]") {
+                return Err(format!("refusing to send an API key over plain http:// to {host}; use https://"));
+            }
+        }
         let model = model.unwrap_or(self.default_model()).to_string();
         Ok(if *self == Self::Anthropic {
             Box::new(Anthropic { base, model, key: key.unwrap(), timeout: 60 })
@@ -229,6 +236,16 @@ mod tests {
         let e = c.chat("s", "u").unwrap_err();
         assert!(e.contains("401"));
         assert!(!e.contains("sk-secret-123456"), "{e}");
+    }
+
+    #[test]
+    fn refuses_key_over_cleartext_remote_http() {
+        let store = MemStore::default();
+        store.set("openai", "sk-secret-123456").unwrap();
+        let e = ProviderKind::OpenAi.build(Some("http://example.com/v1"), None, &store).err().unwrap();
+        assert!(e.contains("plain http"));
+        assert!(ProviderKind::OpenAi.build(Some("https://example.com/v1"), None, &store).is_ok());
+        assert!(ProviderKind::OpenAi.build(Some("http://localhost:8000/v1"), None, &store).is_ok());
     }
 
     #[test]

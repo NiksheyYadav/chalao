@@ -1,0 +1,1 @@
+# DevOps: no CI yet. Suggested: GitHub Actions: cargo test --workspace on ubuntu; cargo check --target x86_64-pc-windows-gnu; windows-latest build of chalao.exe; cargo deny. Signing/installer: not done (cost).
