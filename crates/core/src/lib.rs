@@ -7,8 +7,10 @@
 pub mod action;
 pub mod agent;
 pub mod approval;
+pub mod audio;
 pub mod audit;
 pub mod fastpath;
+pub mod keys;
 pub mod protocol;
 pub mod secrets;
 pub mod safety;

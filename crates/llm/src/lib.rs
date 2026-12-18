@@ -8,7 +8,7 @@ pub mod stt;
 
 pub use chat::{Anthropic, Chat, OpenAiCompat, ProviderKind};
 pub use model::LlmModel;
-pub use stt::{OpenAiStt, Transcriber, WhisperCppServer};
+pub use stt::{wav_from_pcm16, OpenAiStt, Transcriber, Vad, WhisperCppServer};
 
 /// Remove a secret from an error string before it can reach logs/UI.
 pub(crate) fn redact(msg: String, secret: Option<&str>) -> String {
