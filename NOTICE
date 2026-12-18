@@ -1,0 +1,7 @@
+Chalao is original code. It is inspired by the public design descriptions of
+Glide (https://github.com/ashixlab/glide, MIT) and Opensky
+(https://github.com/saadkamal/opensky and https://github.com/Abhishek764/opensky, MIT).
+No source code from those projects was copied.
+
+Third-party crates (windows, ureq, cpal, serde, serde_json) are used under their
+permissive licenses; audit `cargo tree` / `cargo license` before redistribution.
